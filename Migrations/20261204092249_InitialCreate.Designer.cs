@@ -12,7 +12,7 @@ using Umuhinzi.Data;
 namespace Umuhinzi.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261126103233_InitialCreate")]
+    [Migration("20261204092249_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -66,12 +66,12 @@ namespace Umuhinzi.Migrations
 
             modelBuilder.Entity("Umuhinzi.Models.Batch", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
+                        .HasColumnType("bigint")
                         .HasColumnName("id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<long?>("FarmId")
                         .HasColumnType("bigint")
@@ -81,9 +81,9 @@ namespace Umuhinzi.Migrations
                         .HasColumnType("date")
                         .HasColumnName("harvest_date");
 
-                    b.Property<string>("OriginCoardinaties")
+                    b.Property<string>("OriginCoordinates")
                         .HasColumnType("text")
-                        .HasColumnName("origin_coardinaties");
+                        .HasColumnName("origin_coordinates");
 
                     b.Property<long?>("ProductId")
                         .HasColumnType("bigint")
@@ -202,10 +202,6 @@ namespace Umuhinzi.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("batch_id");
 
-                    b.Property<int?>("BatchId1")
-                        .HasColumnType("integer")
-                        .HasColumnName("batch_id1");
-
                     b.Property<DateOnly>("HarvestDate")
                         .HasColumnType("date")
                         .HasColumnName("harvest_date");
@@ -222,8 +218,8 @@ namespace Umuhinzi.Migrations
                     b.HasKey("Id")
                         .HasName("pk_harvest_records");
 
-                    b.HasIndex("BatchId1")
-                        .HasDatabaseName("ix_harvest_records_batch_id1");
+                    b.HasIndex("BatchId")
+                        .HasDatabaseName("ix_harvest_records_batch_id");
 
                     b.ToTable("harvest_records", (string)null);
                 });
@@ -241,10 +237,6 @@ namespace Umuhinzi.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("batch_id");
 
-                    b.Property<int?>("BatchId1")
-                        .HasColumnType("integer")
-                        .HasColumnName("batch_id1");
-
                     b.Property<DateOnly>("DateApplied")
                         .HasColumnType("date")
                         .HasColumnName("date_applied");
@@ -261,8 +253,8 @@ namespace Umuhinzi.Migrations
                     b.HasKey("Id")
                         .HasName("pk_practice_records");
 
-                    b.HasIndex("BatchId1")
-                        .HasDatabaseName("ix_practice_records_batch_id1");
+                    b.HasIndex("BatchId")
+                        .HasDatabaseName("ix_practice_records_batch_id");
 
                     b.ToTable("practice_records", (string)null);
                 });
@@ -334,10 +326,6 @@ namespace Umuhinzi.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("batch_id");
 
-                    b.Property<int?>("BatchId1")
-                        .HasColumnType("integer")
-                        .HasColumnName("batch_id1");
-
                     b.Property<string>("Destination")
                         .IsRequired()
                         .HasColumnType("text")
@@ -364,8 +352,8 @@ namespace Umuhinzi.Migrations
                     b.HasKey("Id")
                         .HasName("pk_transport_logs");
 
-                    b.HasIndex("BatchId1")
-                        .HasDatabaseName("ix_transport_logs_batch_id1");
+                    b.HasIndex("BatchId")
+                        .HasDatabaseName("ix_transport_logs_batch_id");
 
                     b.ToTable("transport_logs", (string)null);
                 });
@@ -456,8 +444,8 @@ namespace Umuhinzi.Migrations
                 {
                     b.HasOne("Umuhinzi.Models.Batch", "Batch")
                         .WithMany()
-                        .HasForeignKey("BatchId1")
-                        .HasConstraintName("fk_harvest_records_batches_batch_id1");
+                        .HasForeignKey("BatchId")
+                        .HasConstraintName("fk_harvest_records_batches_batch_id");
 
                     b.Navigation("Batch");
                 });
@@ -466,8 +454,8 @@ namespace Umuhinzi.Migrations
                 {
                     b.HasOne("Umuhinzi.Models.Batch", "Batch")
                         .WithMany()
-                        .HasForeignKey("BatchId1")
-                        .HasConstraintName("fk_practice_records_batches_batch_id1");
+                        .HasForeignKey("BatchId")
+                        .HasConstraintName("fk_practice_records_batches_batch_id");
 
                     b.Navigation("Batch");
                 });
@@ -476,8 +464,8 @@ namespace Umuhinzi.Migrations
                 {
                     b.HasOne("Umuhinzi.Models.Batch", "Batch")
                         .WithMany()
-                        .HasForeignKey("BatchId1")
-                        .HasConstraintName("fk_transport_logs_batches_batch_id1");
+                        .HasForeignKey("BatchId")
+                        .HasConstraintName("fk_transport_logs_batches_batch_id");
 
                     b.Navigation("Batch");
                 });

@@ -3,4 +3,3 @@
 GET {{Umuhinzi_HostAddress}}/umuhinzi/
 Accept: application/json
 
-###

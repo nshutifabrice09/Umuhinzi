@@ -104,10 +104,10 @@ namespace Umuhinzi.Migrations
                 name: "batches",
                 columns: table => new
                 {
-                    id = table.Column<int>(type: "integer", nullable: false)
+                    id = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     harvest_date = table.Column<DateOnly>(type: "date", nullable: false),
-                    origin_coardinaties = table.Column<string>(type: "text", nullable: true),
+                    origin_coordinates = table.Column<string>(type: "text", nullable: true),
                     qr_code_url = table.Column<string>(type: "text", nullable: true),
                     product_id = table.Column<long>(type: "bigint", nullable: true),
                     farm_id = table.Column<long>(type: "bigint", nullable: true)
@@ -159,15 +159,14 @@ namespace Umuhinzi.Migrations
                     harvest_date = table.Column<DateOnly>(type: "date", nullable: false),
                     yield_amount = table.Column<double>(type: "double precision", nullable: false),
                     method = table.Column<string>(type: "text", nullable: false),
-                    batch_id = table.Column<long>(type: "bigint", nullable: true),
-                    batch_id1 = table.Column<int>(type: "integer", nullable: true)
+                    batch_id = table.Column<long>(type: "bigint", nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("pk_harvest_records", x => x.id);
                     table.ForeignKey(
-                        name: "fk_harvest_records_batches_batch_id1",
-                        column: x => x.batch_id1,
+                        name: "fk_harvest_records_batches_batch_id",
+                        column: x => x.batch_id,
                         principalTable: "batches",
                         principalColumn: "id");
                 });
@@ -181,15 +180,14 @@ namespace Umuhinzi.Migrations
                     practice_type = table.Column<string>(type: "text", nullable: false),
                     description = table.Column<string>(type: "text", nullable: true),
                     date_applied = table.Column<DateOnly>(type: "date", nullable: false),
-                    batch_id = table.Column<long>(type: "bigint", nullable: true),
-                    batch_id1 = table.Column<int>(type: "integer", nullable: true)
+                    batch_id = table.Column<long>(type: "bigint", nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("pk_practice_records", x => x.id);
                     table.ForeignKey(
-                        name: "fk_practice_records_batches_batch_id1",
-                        column: x => x.batch_id1,
+                        name: "fk_practice_records_batches_batch_id",
+                        column: x => x.batch_id,
                         principalTable: "batches",
                         principalColumn: "id");
                 });
@@ -205,15 +203,14 @@ namespace Umuhinzi.Migrations
                     origin = table.Column<string>(type: "text", nullable: false),
                     destination = table.Column<string>(type: "text", nullable: false),
                     transporter = table.Column<string>(type: "text", nullable: false),
-                    batch_id = table.Column<long>(type: "bigint", nullable: true),
-                    batch_id1 = table.Column<int>(type: "integer", nullable: true)
+                    batch_id = table.Column<long>(type: "bigint", nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("pk_transport_logs", x => x.id);
                     table.ForeignKey(
-                        name: "fk_transport_logs_batches_batch_id1",
-                        column: x => x.batch_id1,
+                        name: "fk_transport_logs_batches_batch_id",
+                        column: x => x.batch_id,
                         principalTable: "batches",
                         principalColumn: "id");
                 });
@@ -244,14 +241,14 @@ namespace Umuhinzi.Migrations
                 column: "owner_id");
 
             migrationBuilder.CreateIndex(
-                name: "ix_harvest_records_batch_id1",
+                name: "ix_harvest_records_batch_id",
                 table: "harvest_records",
-                column: "batch_id1");
+                column: "batch_id");
 
             migrationBuilder.CreateIndex(
-                name: "ix_practice_records_batch_id1",
+                name: "ix_practice_records_batch_id",
                 table: "practice_records",
-                column: "batch_id1");
+                column: "batch_id");
 
             migrationBuilder.CreateIndex(
                 name: "ix_roles_name",
@@ -260,9 +257,9 @@ namespace Umuhinzi.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "ix_transport_logs_batch_id1",
+                name: "ix_transport_logs_batch_id",
                 table: "transport_logs",
-                column: "batch_id1");
+                column: "batch_id");
         }
 
         /// <inheritdoc />
