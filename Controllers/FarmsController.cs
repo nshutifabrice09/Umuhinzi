@@ -5,7 +5,7 @@ using Umuhinzi.Services;
 namespace Umuhinzi.Controller;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/farms")]
 
 public class FarmsController(IFarmService service) : ControllerBase
 {
