@@ -23,4 +23,15 @@ public class FarmsController(IFarmService service) : ControllerBase
         var farm = await service.CreateAsync(request, ct);
         return CreatedAtAction(nameof(GetById), new { id = farm.Id }, farm);
     }
+
+    [HttpPut("{id:long}")]
+    public async Task<ActionResult<FarmResponse>> Update(long id, UpdateFarmRequest request, CancellationToken ct) =>
+        Ok(await service.UpdateAsync(id, request, ct));
+
+    [HttpDelete("{id:long}")]
+    public async Task<ActionResult> Delete(long id, CancellationToken ct)
+    {
+        await service.DeleteAsync(id, ct);
+        return NoContent();
+    }
 }
