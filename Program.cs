@@ -16,6 +16,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IFarmRepository, FarmRepository>();
 builder.Services.AddScoped<IAuditReportRepository, AuditReportRepository>();
+builder.Services.AddScoped<IBatchRepository, BatchRepository>();
 
 //Services
 builder.Services.AddScoped<IFarmService, FarmService>();
