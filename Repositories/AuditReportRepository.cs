@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using System;
 using Umuhinzi.Data;
 using Umuhinzi.Models;
 
