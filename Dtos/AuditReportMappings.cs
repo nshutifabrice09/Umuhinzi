@@ -4,12 +4,12 @@ namespace Umuhinzi.Dtos;
 
 public static class AuditReportMappings
 {
-    public static AuditReportResponse ToResponse(this AuditReport x) => new(
-        x.Id,
-        x.AuditorName,
-        x.AuditDate,
-        x.ReportUrl,
-        x.Passed,
-        x.FarmId,
-        x.Farm?.Name);
+    public static AuditReportResponse ToResponse(this AuditReport auditReport) => new(
+        auditReport.Id,
+        auditReport.AuditorName,
+        auditReport.AuditDate,
+        auditReport.ReportUrl,
+        auditReport.Passed,
+        auditReport.FarmId,
+        auditReport.Farm?.Name);
 }

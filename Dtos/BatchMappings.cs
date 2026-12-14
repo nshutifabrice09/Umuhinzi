@@ -4,13 +4,13 @@ namespace Umuhinzi.Dtos;
 
 public static class BatchMappings
 {
-    public static BatchResponse ToResponse(this Batch x) => new(
-        x.Id,
-        x.HarvestDate,
-        x.OriginCoordinates,
-        x.QrCodeUrl,
-        x.ProductId,
-        x.Product?.Name,
-        x.FarmId,
-        x.Farm?.Name);
+    public static BatchResponse ToResponse(this Batch product) => new(
+        product.Id,
+        product.HarvestDate,
+        product.OriginCoordinates,
+        product.QrCodeUrl,
+        product.ProductId,
+        product.Product?.Name,
+        product.FarmId,
+        product.Farm?.Name);
 }
