@@ -14,23 +14,23 @@ public class ProductRepository(AppDbContext db) : IProductRepository
         return product;
     }
 
-    public Task DeleteAsync(Product product, CancellationToken ct = default)
+    public async Task DeleteAsync(Product product, CancellationToken ct = default)
     {
-        throw new NotImplementedException();
+        db.Products.Remove(product);
+        await db.SaveChangesAsync(ct);
     }
+    
 
     public Task<List<Product>> GetAllAsync(CancellationToken ct = default) =>
         db.Products.AsNoTracking()
             .OrderBy(p => p.Id)
             .ToListAsync(ct);
 
-    public Task<Product?> GetByIdAsync(long id, CancellationToken ct = default)
-    {
-        throw new NotImplementedException();
-    }
+    public Task<Product?> GetByIdAsync(long id, CancellationToken ct = default) =>
+        db.Products.FirstOrDefaultAsync(p => p.Id == id, ct);
 
-    public Task UpdateAsync(Product product, CancellationToken ct = default)
-    {
-        throw new NotImplementedException();
-    }
+
+    public Task UpdateAsync(Product product, CancellationToken ct = default) =>
+        db.SaveChangesAsync(ct);
+    
 }
