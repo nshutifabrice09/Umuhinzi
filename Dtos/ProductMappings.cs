@@ -9,4 +9,9 @@ public static class ProductMappings
         product.Name,
         product.Category,
         product.UnitOfMeasurement);
+
+    internal ProductResponse ToResponse()
+    {
+        throw new NotImplementedException();
+    }
 }

@@ -1,13 +1,22 @@
-﻿using Umuhinzi.Dtos;
+﻿using System.ComponentModel;
+using Umuhinzi.Dtos;
+using Umuhinzi.Models;
 using Umuhinzi.Repositories;
 
 namespace Umuhinzi.Services;
 
 public class ProductService(IProductRepository productRepository) : IProductService
 {
-    public Task<ProductResponse> CreateAsync(CreateProductRequest createProductRequest, CancellationToken ct = default)
+    public async Task<ProductResponse> CreateAsync(CreateProductRequest createProductRequest, CancellationToken ct = default)
     {
-        throw new NotImplementedException();
+        var product = new Product
+        {
+            Name = createProductRequest.Name,
+            Category = createProductRequest.Category,
+            UnitOfMeasurement = createProductRequest.UnitOfMeasurement
+        };
+        await productRepository.AddAsync(product, ct);
+        return product.ToResponse();
     }
 
     public Task DeleteAsync(long id, CancellationToken ct = default)
