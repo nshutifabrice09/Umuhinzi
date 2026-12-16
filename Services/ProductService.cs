@@ -1,5 +1,4 @@
-﻿using System.ComponentModel;
-using Umuhinzi.Dtos;
+﻿using Umuhinzi.Dtos;
 using Umuhinzi.Exceptions;
 using Umuhinzi.Models;
 using Umuhinzi.Repositories;
