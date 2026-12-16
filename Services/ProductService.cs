@@ -27,18 +27,29 @@ public class ProductService(IProductRepository productRepository) : IProductServ
         await productRepository.DeleteAsync(product, ct);
     }
 
-    public Task<IReadOnlyList<ProductResponse>> GetAllAsync(CancellationToken ct = default)
+    public async Task<IReadOnlyList<ProductResponse>> GetAllAsync(CancellationToken ct = default)
     {
-        throw new NotImplementedException();
+        var products = await productRepository.GetAllAsync(ct);
+        return products.Select(p => p.ToResponse()).ToList();
     }
 
-    public Task<ProductResponse> GetByIdAsync(long id, CancellationToken ct = default)
+    public async Task<ProductResponse> GetByIdAsync(long id, CancellationToken ct = default)
     {
-        throw new NotImplementedException();
+        var product = await productRepository.GetByIdAsync(id, ct)
+            ?? throw new NotFoundException(nameof(Product), id);
+        return product.ToResponse();
     }
 
-    public Task<ProductResponse> UpdateAsync(long id, UpdateProductRequest updateProductRequest, CancellationToken ct = default)
+    public async Task<ProductResponse> UpdateAsync(long id, UpdateProductRequest updateProductRequest, CancellationToken ct = default)
     {
-        throw new NotImplementedException();
+        var product = await productRepository.GetByIdAsync(id, ct)
+            ?? throw new NotFoundException(nameof(Product), id);
+
+        product.Name = updateProductRequest.Name;
+        product.Category = updateProductRequest.Category;
+        product.UnitOfMeasurement = updateProductRequest.UnitOfMeasurement;
+
+        await productRepository.UpdateAsync(product, ct);
+        return product.ToResponse();
     }
 }
