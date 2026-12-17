@@ -25,4 +25,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options): DbContext(opt
         //@Column(Unique = true)
         modelBuilder.Entity<Role>().HasIndex(r => r.Name).IsUnique();
     }
+
+    internal async Task SaveChanges(CancellationToken ct)
+    {
+        throw new NotImplementedException();
+    }
 }
