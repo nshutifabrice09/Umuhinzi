@@ -18,6 +18,7 @@ builder.Services.AddScoped<IFarmRepository, FarmRepository>();
 builder.Services.AddScoped<IAuditReportRepository, AuditReportRepository>();
 builder.Services.AddScoped<IBatchRepository, BatchRepository>();
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddScoped<ICertificateRepository, CertificateRepository>();
 
 //Services
 builder.Services.AddScoped<IFarmService, FarmService>();
