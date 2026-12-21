@@ -1,7 +1,6 @@
-include:
-  - compose.infrastructure.yaml
 name: umuhinzi-api
-services:  
+
+services:
   api:
     build:
       context: .
@@ -11,7 +10,10 @@ services:
       - "8080:8080"
     environment:
       ASPNETCORE_ENVIRONMENT: Development
-      ConnectionStrings__Default: "Host=postgres;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
-    depends_on:
-      postgres:
-        condition: service_healthy
+      ConnectionStrings__Default: "Host=umuhinzi-postgres;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
+    networks:
+      - umuhinzi-net
+
+networks:
+  umuhinzi-net:
+    external: true

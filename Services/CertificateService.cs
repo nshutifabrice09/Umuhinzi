@@ -33,16 +33,16 @@ public class CertificateService(ICertificateRepository repository, IFarmReposito
         return entity.ToResponse();
     }
 
-    public async Task<CertificateResponse> UpdateAsync(long id, UpdateCertificateRequest createCertificateRequest, CancellationToken ct = default)
+    public async Task<CertificateResponse> UpdateAsync(long id, UpdateCertificateRequest updateCertificateRequest, CancellationToken ct = default)
     {
         var entity = await repository.GetByIdAsync(id, ct)
             ?? throw new NotFoundException(nameof(Certificate), id);
 
-        Validate(createCertificateRequest);
-        var farm = await farms.GetByIdAsync(createCertificateRequest.FarmId, ct)
-            ?? throw new BadRequestException($"Farm with id {createCertificateRequest.FarmId} does not exist.");
+        Validate(updateCertificateRequest);
+        var farm = await farms.GetByIdAsync(updateCertificateRequest.FarmId, ct)
+            ?? throw new BadRequestException($"Farm with id {updateCertificateRequest.FarmId} does not exist.");
 
-        Apply(entity, createCertificateRequest, farm);
+        Apply(entity, updateCertificateRequest, farm);
 
         await repository.UpdateAsync(entity, ct);
         return entity.ToResponse();

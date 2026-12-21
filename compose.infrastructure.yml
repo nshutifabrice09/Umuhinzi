@@ -1,9 +1,9 @@
-﻿name: umuhinzi-infrastructure
+﻿name: umuhinzi-infra
+
 services:
   postgres:
     image: postgres:17
     container_name: umuhinzi-postgres
-    restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB is not set}
       POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER is not set}
@@ -17,6 +17,8 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+    networks:
+      - umuhinzi-net
 
   redis:
     image: redis:7
@@ -24,6 +26,12 @@ services:
     command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?REDIS_PASSWORD is not set}"]
     ports:
       - "6379:6379"
+    networks:
+      - umuhinzi-net
 
 volumes:
   pgdata:
+
+networks:
+  umuhinzi-net:
+    name: umuhinzi-net

@@ -1,3 +1,3 @@
 ﻿namespace Umuhinzi.Dtos;
 
-public record UpdateCertificateRequest : CreateAuditReportRequest;
+public record UpdateCertificateRequest : CreateCertificateRequest;
