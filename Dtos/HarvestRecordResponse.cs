@@ -1,7 +1,7 @@
 ﻿namespace Umuhinzi.Dtos;
 
 public record HarvestRecordResponse(
-    long id,
+    long Id,
     DateOnly HarvestDate,
     double YieldAmount,
     string Method,

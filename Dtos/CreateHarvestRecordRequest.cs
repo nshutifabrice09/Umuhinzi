@@ -13,5 +13,5 @@ public record CreateHarvestRecordRequest
     public required string Method { get; init; }
 
     [Range(1, long.MaxValue)]
-    public required long? BatchId { get; init; }
+    public required long BatchId { get; init; }
 }
